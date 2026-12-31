@@ -653,14 +653,26 @@ CSS = CSS + GHOST_CONTRAST_CSS
 
 
 def apply_ghost_icons_sweep(root):
-    """Perez 2026-12-31: Google icons = Ghost everywhere — favicon,
-    apple-touch-icon, og:image/twitter:image and schema logo point to the
-    central Ghost assets (versioned URL so Google/browsers drop the old
-    infinity icon on recrawl). Generator-surviving, runs at deploy."""
-    import os as _os, re as _re
-    _fav = "https://infinitle.com/assets/img/ghost-logo-512.png?v=20261231"
-    _og = "https://infinitle.com/assets/img/ghost-og.jpg?v=20261231"
-    _apple = "https://infinitle.com/assets/img/apple-touch-icon.png?v=20261231"
+    """Google favicon = Ghost, same-domain raster (2026-12-31): Google
+    Search does not accept SVG favicons, so /favicon.png (512x512 Ghost
+    PNG, decoded from favicon.png.b64 at deploy) is declared FIRST,
+    /favicon.svg second, apple-touch-icon 180x180, and og:image /
+    twitter:image / schema logo all point to https://oldmoney.ae/favicon.png.
+    Idempotent; runs last at deploy so it survives regeneration."""
+    import os as _os, re as _re, base64 as _b64
+    for _src, _dst in (("favicon.png.b64", "favicon.png"),
+                       ("apple-touch-icon.png.b64", "apple-touch-icon.png")):
+        _sp = _os.path.join(root, _src)
+        if _os.path.exists(_sp):
+            try:
+                open(_os.path.join(root, _dst), "wb").write(_b64.b64decode(open(_sp).read()))
+            except Exception:
+                pass
+    _fav = "https://oldmoney.ae/favicon.png"
+    _icons = ('<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">\n'
+              '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'
+              '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">')
+    _icon_re = _re.compile(r'<link[^>]*\brel=["\'](?:shortcut icon|icon|apple-touch-icon)["\'][^>]*>\s*', _re.I)
     for _base, _dirs, _files in _os.walk(root):
         _dirs[:] = [d for d in _dirs if d not in (".git", ".github", "notrack", "node_modules")]
         for _name in _files:
@@ -669,31 +681,34 @@ def apply_ghost_icons_sweep(root):
             _fp = _os.path.join(_base, _name)
             _h = open(_fp, encoding="utf-8", errors="replace").read()
             _nh = _h
-            _nh = _re.sub(r'<link[^>]+rel="(?:shortcut )?icon"[^>]*>',
-                          '<link rel="icon" type="image/png" sizes="512x512" href="' + _fav + '">', _nh, flags=_re.I)
-            if 'rel="icon"' not in _nh and "</head>" in _nh:
-                _nh = _nh.replace("</head>", '<link rel="icon" type="image/png" sizes="512x512" href="' + _fav + '">\n</head>', 1)
-            _nh = _re.sub(r'<link[^>]+rel="apple-touch-icon"[^>]*>',
-                          '<link rel="apple-touch-icon" href="' + _apple + '">', _nh, flags=_re.I)
-            if 'apple-touch-icon' not in _nh and "</head>" in _nh:
-                _nh = _nh.replace("</head>", '<link rel="apple-touch-icon" href="' + _apple + '">\n</head>', 1)
+            if "</head>" in _nh:
+                if _icon_re.search(_nh):
+                    _seen = [False]
+                    def _repl(_m, _seen=_seen):
+                        if _seen[0]:
+                            return ""
+                        _seen[0] = True
+                        return _icons + "\n"
+                    _nh = _icon_re.sub(_repl, _nh)
+                else:
+                    _nh = _nh.replace("</head>", _icons + "\n</head>", 1)
             _nh = _re.sub(r'(<meta[^>]+(?:property="og:image"|name="twitter:image")[^>]+content=")[^"]*(")',
-                          lambda m: m.group(1) + _og + m.group(2), _nh, flags=_re.I)
+                          lambda m: m.group(1) + _fav + m.group(2), _nh, flags=_re.I)
             _nh = _re.sub(r'(<meta[^>]+content=")[^"]*("[^>]+(?:property="og:image"|name="twitter:image"))',
-                          lambda m: m.group(1) + _og + m.group(2), _nh, flags=_re.I)
-            _nh = _re.sub(r'(<meta[^>]+property="og:image:width"[^>]+content=")\d+(")', r'\g<1>1200\g<2>', _nh, flags=_re.I)
-            _nh = _re.sub(r'(<meta[^>]+property="og:image:height"[^>]+content=")\d+(")', r'\g<1>630\g<2>', _nh, flags=_re.I)
+                          lambda m: m.group(1) + _fav + m.group(2), _nh, flags=_re.I)
+            _nh = _re.sub(r'(<meta[^>]+property="og:image:width"[^>]+content=")\d+(")', r'\g<1>512\g<2>', _nh, flags=_re.I)
+            _nh = _re.sub(r'(<meta[^>]+property="og:image:height"[^>]+content=")\d+(")', r'\g<1>512\g<2>', _nh, flags=_re.I)
             if 'property="og:image"' not in _nh and "</head>" in _nh:
-                _nh = _nh.replace("</head>", '<meta property="og:image" content="' + _og + '">\n'
-                                  '<meta property="og:image:width" content="1200">\n'
-                                  '<meta property="og:image:height" content="630">\n</head>', 1)
+                _nh = _nh.replace("</head>", '<meta property="og:image" content="' + _fav + '">\n'
+                                  '<meta property="og:image:width" content="512">\n'
+                                  '<meta property="og:image:height" content="512">\n</head>', 1)
             if 'name="twitter:image"' not in _nh and "</head>" in _nh:
                 _card = '' if 'name="twitter:card"' in _nh else '<meta name="twitter:card" content="summary_large_image">\n'
-                _nh = _nh.replace("</head>", _card + '<meta name="twitter:image" content="' + _og + '">\n</head>', 1)
+                _nh = _nh.replace("</head>", _card + '<meta name="twitter:image" content="' + _fav + '">\n</head>', 1)
             _nh = _re.sub(r'("logo"\s*:\s*")[^"]+(")', lambda m: m.group(1) + _fav + m.group(2), _nh)
             if '"logo"' not in _nh and "</head>" in _nh:
                 _nh = _nh.replace("</head>", '<script type="application/ld+json">{"@context":"https://schema.org",'
-                                  '"@type":"Organization","name":"Infinitle","url":"https://infinitle.com/",'
+                                  '"@type":"Organization","name":"oldmoney.ae","url":"https://oldmoney.ae/",'
                                   '"logo":"' + _fav + '"}</script>\n</head>', 1)
             if _nh != _h:
                 open(_fp, "w", encoding="utf-8").write(_nh)
@@ -1378,8 +1393,9 @@ def build_head(domain, cfg, lang, depth_root, title, seo_extra, rel_path="index.
         f'<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
         f'<title>{E(title)}</title>\n'
         f'<meta name="theme-color" content="#FFFFFF">\n'
-        f'<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">\n'
-        f'<link rel="apple-touch-icon" href="https://infinitle.com/assets/img/apple-touch-icon.png">\n'
+        f'<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">\n'
+        f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+        f'<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
         f'{font_html}'
         f'<link rel="stylesheet" href="https://infinitle.com/assets/css/infinitle-agent-widget.css?v=20261231-ghost2">\n'
         f'{seo_clean}\n{hreflangs}\n'
