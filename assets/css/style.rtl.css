@@ -112,3 +112,115 @@ html[dir=rtl] *{letter-spacing:0!important}
 html[dir=rtl] a[href^="tel:"],html[dir=rtl] a[href^="mailto:"],html[dir=rtl] .ltr{direction:ltr;unicode-bidi:isolate}
 html[dir=rtl] .inf-net-list,html[dir=rtl] .network{direction:rtl}
 html[dir=rtl] .inf-legal,html[dir=rtl] .inf-contact{direction:rtl}
+
+/* ===== Black Ghost design (Perez 2026-12-31) — black/silver/white, design only =====
+   One override, appended last: beats white design CSS, EXTRA_CSS, mobile-nav
+   (!important + html body specificity) and per-site accent tokens (vars !important).
+   No content/menu/links/SEO/forms logic changed. Ghost logo kept. */
+html:root{color-scheme:dark!important;--bg:#000!important;--bg-soft:#101012!important;--paper:#111113!important;--slate:#000!important;--cream:#111113!important;--ivory:#111113!important;--sand:#1b1c1f!important;--ink:#f4f4f5!important;--ink-2:#161618!important;--ink-3:#1e1f22!important;--text:#f4f4f5!important;--muted:#c9ccd1!important;--line:#33363c!important;--line-strong:#5a5f68!important;--line-d:#44484f!important;--accent:#d7dae0!important;--accent-ink:#fff!important;--accent-soft:#1b1c1f!important;--accent-2:#b9bec7!important;--signal:#d7dae0!important;--signal-soft:#26282c!important;--hue-1:#e8eaed!important;--hue-2:#c9ccd1!important;--hue-3:#aeb4bd!important;--hue-4:#8f959e!important;--c:#d7dae0!important;--gold:#d7dae0!important;--navy:#101012!important;--teal:#d7dae0!important;--primary:#e8eaed!important;--secondary:#1b1c1f!important;--brand:#e8eaed!important;--border:#33363c!important;--card:#111113!important;--surface:#111113!important}
+html{background:#000!important}
+html body{background:#000!important;color:#f4f4f5!important}
+html body main{background:#000!important;color:#f4f4f5!important}
+html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#fff!important}
+html body p,html body li,html body dd,html body dt,html body figcaption,html body caption,html body label,html body legend,html body summary{color:#e8eaed!important}
+html body small,html body .muted,html body .meta,html body .crumbs,html body .breadcrumb,html body .hero-stats,html body .data-meta,html body .data-count,html body .f-bottom,html body .brand-sub{color:#c9ccd1!important}
+html body a{color:#fff!important;text-decoration-color:#8f959e!important}
+html body a:hover{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}
+html body .prose a,html body .box a,html body .sources-box a,html body .related-box a,html body td a,html body .more{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}
+html body ::selection{background:#e8eaed;color:#000}
+html body :focus-visible{outline:3px solid #fff!important;outline-offset:2px!important}
+html body .skip{background:#fff!important;color:#000!important}
+/* header / nav / footer */
+html body .site-header,html body header.site-header,html body .iaw-bar{background:rgba(0,0,0,.96)!important;color:#fff!important;border-bottom:1px solid #33363c!important;box-shadow:none!important}
+html body .brand,html body .brand-name,html body .f-brand{color:#fff!important}
+html body .brand-name span{color:#c9ccd1!important}
+html body .brand-mark{background:#161618!important;color:#fff!important;border-color:#8f959e!important}
+html body .nav a,html body .f-links a,html body .langs a,html body .lang,html body .lang-switch{color:#e8eaed!important;background:transparent!important;border-color:#5a5f68!important}
+html body .nav a:hover,html body .nav a[aria-current],html body .f-links a:hover,html body .langs a:hover,html body .lang:hover,html body .lang-switch:hover{background:#1e1f22!important;color:#fff!important;border-color:#d7dae0!important}
+html body .langs a[aria-current],html body .langs span[aria-current]{background:#e8eaed!important;color:#000!important;border-color:#e8eaed!important}
+html body .menu summary,html body .menu-btn{background:#111113!important;border-color:#5a5f68!important;color:#fff!important}
+html body .menu summary span,html body .menu summary span::before,html body .menu summary span::after,html body .menu-btn span{background:#fff!important}
+html body .menu-panel{background:#111113!important;border-color:#44484f!important;box-shadow:0 12px 30px rgba(0,0,0,.7)!important}
+html body .menu-panel a{color:#f4f4f5!important}
+html body .menu-panel a:hover{background:#1e1f22!important}
+html body .site-footer,html body footer.site-footer{background:#0a0a0b!important;color:#e8eaed!important;border-top:1px solid #33363c!important}
+html body .f-about p,html body .f-founder-bio,html body .f-coverage{color:#c9ccd1!important}
+html body .f-net{border-top-color:#33363c!important}
+html body .f-net li a,html body .f-net li span{background:#111113!important;border-color:#44484f!important;color:#e8eaed!important}
+html body .f-net li a:hover{border-color:#d7dae0!important;color:#fff!important}
+html body .f-net li span[aria-current]{background:#e8eaed!important;border-color:#e8eaed!important;color:#000!important}
+/* mobile nav (injected later, navy/cyan) */
+html body header.inf-mobile-header{background:#000!important;color:#fff!important}
+html body header.inf-mobile-header .inf-mobile-panel{background:#0a0a0b!important;color:#f4f4f5!important;border-color:#44484f!important;box-shadow:0 12px 30px rgba(0,0,0,.7)!important}
+html body header.inf-mobile-header .inf-mobile-panel a{color:#f4f4f5!important}
+html body header.inf-mobile-header .inf-mobile-links a{border-bottom-color:#2b2e33!important;background:transparent!important}
+html body header.inf-mobile-header .inf-mobile-links a.inf-mobile-map{color:#fff!important;background:#1e1f22!important;border-inline-start-color:#e8eaed!important}
+html body header.inf-mobile-header .inf-mobile-links a.inf-mobile-map:hover{background:#26282c!important;color:#fff!important}
+html body header.inf-mobile-header .inf-mobile-lang-label{color:#c9ccd1!important}
+html body header.inf-mobile-header .inf-mobile-langs a,html body header.inf-mobile-header .inf-mobile-langs span{border-color:#5a5f68!important;color:#f4f4f5!important;background:#111113!important}
+html body header.inf-mobile-header .inf-mobile-langs [aria-current]{background:#e8eaed!important;border-color:#e8eaed!important;color:#000!important}
+html body header.inf-mobile-header .inf-mobile-panel a.inf-mobile-cta{background:linear-gradient(180deg,#f4f4f5,#b9bec7)!important;color:#000!important}
+html body header.inf-mobile-header .inf-mobile-toggle{border-color:#5a5f68!important;color:#fff!important;background:#111113!important}
+html body header.inf-mobile-header .inf-mobile-toggle:focus-visible{outline:3px solid #fff!important}
+/* hero / sections */
+html body .hero,html body main section.hero,html body .page-hero,html body main .page-hero,html body .data-hero,html body .hero-living{background:linear-gradient(180deg,#17181a 0%,#000 100%)!important;color:#fff!important;border-bottom:1px solid #33363c!important}
+html body .hero h1,html body .page-hero h1,html body .data-hero h1{color:#fff!important}
+html body .hero .lead,html body .hero-lead,html body .page-hero .lead,html body .data-hero .lead,html body .lede{color:#d7dae0!important}
+html body .eyebrow,html body .kicker{color:#d7dae0!important}
+html body .eyebrow::before{background:#e8eaed!important}
+html body .section,html body main section{background:#000!important}
+html body .section.soft,html body .section-alt,html body .nl-sec{background:#0a0a0b!important;border-color:#2b2e33!important}
+html body .hero-overlay{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.82))!important}
+html body .hero-video{opacity:.6!important}
+html body .hero-lattice{opacity:.25!important}
+/* cards / tiles / boxes / pills */
+html body .tile,html body .net-tile,html body .card,html body .gcard,html body .item-card,html body .provider,html body .listing-card,html body .school-card,html body .clinic-card,html body .zone-card,html body .venue-card,html body .project-card,html body .card-item,html body .about,html body .rule,html body .rule-item,html body .box,html body .sources-box,html body .related-box,html body .nl-box,html body .data-callout,html body .data-kpi,html body .data-card,html body .founder-about,html body .pillars li,html body .compare-bar,html body .tray,html body dialog,html body .modal,html body .panel,html body details{background:#111113!important;color:#f4f4f5!important;border-color:#33363c!important;box-shadow:none!important}
+html body .tile:hover,html body .net-tile:hover,html body .card-item:hover{border-color:#8f959e!important;box-shadow:0 10px 26px rgba(0,0,0,.65)!important}
+html body .tile::before,html body .net-tile::before,html body .card-item::before,html body main .card::before,html body main .gcard::before,html body main .provider::before,html body .about::before,html body .rule::before,html body .rule-item::before,html body .nl-box,html body .data-kpi,html body .founder-about{border-top-color:#d7dae0!important}
+html body .tile::before,html body .net-tile::before,html body .card-item::before{background:linear-gradient(90deg,#f4f4f5,#8f959e)!important}
+html body .net-tile.hub{background:#1b1c1f!important;color:#fff!important;border-color:#5a5f68!important}
+html body .net-tile.hub::before{background:linear-gradient(90deg,#fff,#8f959e)!important}
+html body .net-tile small,html body .tile p,html body .card-item p,html body main .card p,html body .about p,html body .pillars span,html body .nl-box p,html body .data-kpi span,html body .stat-l{color:#c9ccd1!important}
+html body .ico,html body .pillars .ico{background:#1e1f22!important;color:#fff!important}
+html body .c1,html body .c2,html body .c3,html body .c4{--c:#d7dae0!important}
+html body .chip,html body .meta span,html body .meta-pill,html body .data-meta span,html body .pill,html body .pill-light,html body .badge,html body .card-tag,html body .pill-tag,html body .chip-tag,html body .tag{background:#1b1c1f!important;color:#f4f4f5!important;border-color:#44484f!important}
+html body .chip i{background:#e8eaed!important}
+html body .chip:hover{border-color:#d7dae0!important}
+html body .notice,html body .notice-banner,html body .checked-note{background:#1b1c1f!important;border-color:#5a5f68!important;border-inline-start:4px solid #d7dae0!important;color:#f4f4f5!important}
+html body .inf-trust-bar,html body .inf-vledger{background:#111113!important;color:#e8eaed!important;border-color:#44484f!important}
+html body .inf-trust-bar a,html body .inf-vledger a{color:#fff!important;text-decoration:underline!important}
+html body .inf-vledger span[style]{background:#26282c!important;color:#fff!important}
+html body .inf-data-license{color:#c9ccd1!important}
+html body blockquote{background:#111113!important;color:#e8eaed!important;border-inline-start:4px solid #d7dae0!important}
+html body code,html body pre,html body kbd{background:#1b1c1f!important;color:#fff!important;border-color:#44484f!important}
+html body hr{border-color:#33363c!important;background:#33363c!important}
+/* tables */
+html body .table-wrap,html body .data-table-wrap{background:#0d0d0e!important;border-color:#33363c!important}
+html body table{background:#0d0d0e!important;color:#f4f4f5!important}
+html body th,html body .data-table thead th{background:#1c1d1f!important;color:#fff!important;border-bottom-color:#44484f!important}
+html body td{color:#e8eaed!important;border-bottom-color:#2b2e33!important;background:transparent!important}
+html body tbody tr:nth-child(even) td{background:#121214!important}
+html body td strong{color:#fff!important}
+html body .data-table thead th[data-sort]:hover{color:#fff!important}
+/* forms / controls (logic, hCaptcha untouched) */
+html body input,html body select,html body textarea{background:#111113!important;color:#fff!important;border:1px solid #5a5f68!important;color-scheme:dark}
+html body input::placeholder,html body textarea::placeholder{color:#aeb4bd!important;opacity:1}
+html body select option{background:#111113;color:#fff}
+html body input[type="checkbox"],html body input[type="radio"],html body progress,html body meter{accent-color:#e8eaed!important}
+html body .search{background:#111113!important;border-color:#5a5f68!important;box-shadow:none!important}
+html body .search input{background:transparent!important;border:0!important;color:#fff!important}
+html body button,html body .btn,html body .btn-primary,html body .search button,html body .form button,html body .contact-form button,html body .nl-row button,html body .f-nl button,html body .data-callout a,html body .inf-contact-btn,html body .btn-gold{background:linear-gradient(180deg,#f4f4f5,#b9bec7)!important;color:#000!important;border:1px solid #e8eaed!important;box-shadow:none!important}
+html body button:hover,html body .btn:hover,html body .btn-primary:hover{filter:brightness(1.06)}
+html body .btn-ghost,html body button.ghost,html body .btn.ghost,html body .btn-outline,html body main .pill-btn,html body main .chip-btn,html body main .filter-pill,html body main .tab{background:#111113!important;color:#fff!important;border:1px solid #5a5f68!important}
+html body main .pill-btn.active,html body main .chip-btn.active,html body main .tab.active,html body .pill-btn[aria-pressed="true"],html body .chip-btn[aria-pressed="true"]{background:#e8eaed!important;color:#000!important;border-color:#e8eaed!important}
+html body button:disabled,html body input:disabled,html body select:disabled,html body textarea:disabled{opacity:.55!important}
+html body .h-captcha,html body .g-recaptcha{background:transparent!important}
+/* images / media: keep readable, no dimming of content photos */
+html body img,html body video{opacity:1;filter:none}
+html body .tile-media,html body .net-media,html body .card-media{background:#1b1c1f!important}
+html body .tile-badge{background:rgba(0,0,0,.82)!important;color:#fff!important;border:1px solid #5a5f68}
+html body .brand img[src*="logo"],html body .f-brand img[src*="logo"],html body img[src*="logo.svg"]{background:#f4f4f5!important;border-radius:8px}
+html body .ghost-logo,html body img[src*="ghost-logo"]{background:#000!important;border-radius:10px}
+html body iframe{background:#111113}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}html body *,html body *::before,html body *::after{animation:none!important;transition:none!important}}
+@media print{html,html body,html body main{background:#fff!important;color:#000!important}html body h1,html body h2,html body h3,html body p,html body li,html body td{color:#000!important}}
